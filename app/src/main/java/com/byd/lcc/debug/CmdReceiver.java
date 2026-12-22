@@ -30,9 +30,28 @@ public class CmdReceiver extends BroadcastReceiver {
     private static final String TAG = "LCCDBG";
     private static Context appCtx;
 
+    private static boolean apiExemptTried = false;
+
+    private static void tryExemptHiddenApi() {
+        if (apiExemptTried) return;
+        apiExemptTried = true;
+        try {
+            Class<?> vmr = Class.forName("dalvik.system.VMRuntime");
+            Method getRuntime = vmr.getDeclaredMethod("getRuntime");
+            Object rt = getRuntime.invoke(null);
+            Method ex = vmr.getDeclaredMethod("setHiddenApiExemptions", String[].class);
+            ex.setAccessible(true);
+            ex.invoke(rt, (Object) new String[]{"L"});
+            Log.i(TAG, "hiddenapi_exempt=ok");
+        } catch (Throwable t) {
+            Log.i(TAG, "hiddenapi_exempt=skip " + t);
+        }
+    }
+
     @Override
     public void onReceive(Context ctx, Intent intent) {
         appCtx = ctx.getApplicationContext();
+        tryExemptHiddenApi();
         String cmd = intent.getStringExtra("cmd");
         if (cmd == null) cmd = "ping";
         String result;
