@@ -41,7 +41,8 @@ jobs:
           echo "D8=$D8"
           mkdir -p cli-classes cli-out
           javac -source 8 -target 8 -classpath "$ANDROID_JAR" -d cli-classes app/src/main/java/com/byd/lcc/debug/CliMain.java
-          "$D8" --lib "$ANDROID_JAR" --output cli-out cli-classes
+          jar cf cli-out/cli.jar -C cli-classes .
+          "$D8" --lib "$ANDROID_JAR" --output cli-out cli-out/cli.jar
           ls -la cli-out
 
       - name: Upload APK
