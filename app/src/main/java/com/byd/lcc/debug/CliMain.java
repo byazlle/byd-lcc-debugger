@@ -97,6 +97,13 @@ public class CliMain {
 
     private static Context getContext() {
         try {
+            Class<?> looper = Class.forName("android.os.Looper");
+            looper.getMethod("prepareMainLooper").invoke(null);
+            System.out.println("looper_prepare=ok");
+        } catch (Throwable t) {
+            System.out.println("looper_prepare_err=" + t);
+        }
+        try {
             Class<?> at = Class.forName("android.app.ActivityThread");
             Method m = at.getDeclaredMethod("systemMain");
             m.setAccessible(true);
@@ -106,7 +113,7 @@ public class CliMain {
             Object c = gsc.invoke(thread);
             if (c != null) return (Context) c;
         } catch (Throwable t) {
-            System.out.println("ctx_systemMain_err=" + t);
+            System.out.println("ctx_systemMain_err=" + t + " cause=" + t.getCause());
         }
         try {
             Class<?> at = Class.forName("android.app.ActivityThread");
