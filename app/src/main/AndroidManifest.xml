@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- BYD ADAS HAL 权限（若为 signature 级，普通签名包可能获取不到；用于实测） -->
+    <uses-permission android:name="android.permission.BYDAUTO_ADAS_SET" />
+    <uses-permission android:name="android.permission.BYDAUTO_ADAS_GET" />
+
+    <application
+        android:label="LCC Debug"
+        android:debuggable="true">
+
+        <receiver
+            android:name=".CmdReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.byd.lcc.CMD" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
